@@ -1,5 +1,7 @@
 use image::{GenericImageView, Pixel};
 
+mod convert;
+
 fn split(img: image::DynamicImage, tiles_w: u32, tiles_h: u32) -> Vec<image::DynamicImage> {
     let mut tiles = Vec::new();
     let tile_w = img.width() / tiles_w;
@@ -25,9 +27,12 @@ fn image_to_pixel_list(img: image::DynamicImage) -> Vec<image::Rgb<u8>> {
 
 fn closest_distance(px: Vec<image::Rgb<u8>>) -> image::Rgb<u8> {
     // for pixel
-    // get rgb
-    // convert to oklab
-    // add values to average
+    for p in px {
+        // get rgb
+        // convert to oklab
+        // add values to average
+    }
+
     //
     // second pass
     // calculate sum of squares of distance to average

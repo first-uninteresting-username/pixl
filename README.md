@@ -56,6 +56,8 @@ devenv shell
 <!-- Be honest: what (if anything) AI was used for, and roughly how much. -->
 
 - `AGENTS.md` is AI written
+- `devenv.nix` is AI written
+- Conversion from rgb to oklab is partly AI written
 
 ## Credits
 
