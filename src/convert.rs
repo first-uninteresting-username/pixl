@@ -1,3 +1,5 @@
+use image::Rgb;
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Oklab {
     pub l: f32,
@@ -15,7 +17,7 @@ fn rgb_inv(x: f64) -> f64 {
 }
 
 // https://bottosson.github.io/posts/oklab/#converting-from-linear-srgb-to-oklab
-pub fn rgb_to_oklab(rgb: image::Rgb<u8>) -> Oklab {
+pub fn rgb_to_oklab(rgb: Rgb<u8>) -> Oklab {
     let (mut r, mut g, mut b): (f64, f64, f64) = (0.0, 0.0, 0.0);
 
     // probably could be done with a map, but idk how
