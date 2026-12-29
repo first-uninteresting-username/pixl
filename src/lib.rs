@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use image::{DynamicImage, GenericImageView, Pixel, Rgb};
 
 use crate::convert::Oklab;
@@ -73,12 +75,18 @@ fn closest_distance(px: Vec<Rgb<u8>>) -> Rgb<u8> {
 }
 
 fn most_common(px: Vec<Rgb<u8>>) -> Rgb<u8> {
-    // for pixel
-    // get rgb
-    // shift 4 bits right
-    // bucket
-    //
-    // construct an image from all pixels from the biggest bucket
-    // pass to closest_distance
-    todo!()
+    let mut buckets: HashMap<(u8, u8, u8), Vec<Rgb<u8>>> = HashMap::new();
+    for p in &px {
+        let [red, green, blue] = p.0;
+        buckets
+            .entry(((red >> 4), (green >> 4), (blue >> 4)))
+            .or_default()
+            .push(*p)
+    }
+    let biggest = buckets
+        .into_values()
+        .max_by_key(|bucket| bucket.len())
+        .unwrap_or_default();
+
+    closest_distance(biggest)
 }
