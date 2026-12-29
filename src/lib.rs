@@ -6,7 +6,7 @@ use crate::convert::Oklab;
 
 mod convert;
 
-fn split(img: DynamicImage, tiles_w: u32, tiles_h: u32) -> Vec<DynamicImage> {
+pub fn split(img: DynamicImage, tiles_w: u32, tiles_h: u32) -> Vec<DynamicImage> {
     let mut tiles = Vec::new();
     let tile_w = img.width() / tiles_w;
     let tile_h = img.height() / tiles_h;
@@ -18,7 +18,7 @@ fn split(img: DynamicImage, tiles_w: u32, tiles_h: u32) -> Vec<DynamicImage> {
     tiles
 }
 
-fn image_to_pixel_list(img: DynamicImage) -> Vec<Rgb<u8>> {
+pub fn image_to_pixel_list(img: DynamicImage) -> Vec<Rgb<u8>> {
     let mut list = Vec::new();
     for p in img.pixels() {
         let pixel = p.2;
@@ -37,7 +37,7 @@ fn distance_to_average(average: Oklab, p: Oklab) -> f64 {
     distance
 }
 
-fn closest_distance(px: Vec<Rgb<u8>>) -> Rgb<u8> {
+pub fn closest_distance(px: Vec<Rgb<u8>>) -> Rgb<u8> {
     if px.len() == 0 {
         return Rgb([255, 255, 255]);
     }
@@ -74,7 +74,7 @@ fn closest_distance(px: Vec<Rgb<u8>>) -> Rgb<u8> {
     closest
 }
 
-fn most_common(px: Vec<Rgb<u8>>) -> Rgb<u8> {
+pub fn most_common(px: Vec<Rgb<u8>>) -> Rgb<u8> {
     let mut buckets: HashMap<(u8, u8, u8), Vec<Rgb<u8>>> = HashMap::new();
     for p in &px {
         let [red, green, blue] = p.0;
