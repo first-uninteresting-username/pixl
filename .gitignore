@@ -11,3 +11,8 @@ devenv.local.yaml
 
 # Private design notes (design-exam skill)
 designs/
+
+
+# Added by cargo
+
+/target
