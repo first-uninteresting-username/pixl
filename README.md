@@ -1,59 +1,86 @@
-# template
+# pixl
 
-<!-- One sentence: what this is, written for someone who has never heard of it. -->
-
-A template repository
-
-<!-- Hero screenshot / GIF / photo of the project in action. -->
-
-![screenshot](docs/screenshot.png)
-
-**[Try it here](https://example.com)** <!-- Live demo link: not the repo, not localhost. -->
+Rust CLI for converting images into pixel art.
 
 ## About
 
-<!--
-- What is it and what does it do?
-- Why did you make it? What problem does it solve for you?
--->
+It offers 2 methods of conversion.
+
+`MostCommon` works best for images with flat colors:
+
+![The Great Wave off Kanagawa shown three times: the original, the closest method with softer blended colors, and the most-common method with flatter colors and sharper edges](docs/comparison/wave-comparison.png)
+
+`Closest` works better for images with lots of similiar colors:
+
+![The Fighting Temeraire shown three times: the original, the closest method with smooth sky gradients, and the most-common method with a patchier sky](docs/comparison/temeraire-comparison.png)
 
 ## Features
 
-<!-- 3–7 specific bullets a reviewer could verify in the demo. -->
-
--
--
--
+- 2 different methods of conversion
+- OKlab instead of RGB
 
 ## Usage
 
-<!-- How someone uses the project once it's running. Include controls for games. -->
+```bash
+pixl --help
+Turn an image into pixel art of a chosen size
 
-## Running locally
+Usage: pixl [OPTIONS] --width <WIDTH> --height <HEIGHT> --output <OUTPUT> <FILE>
+
+Arguments:
+  <FILE>
+          File to pixelize
+
+Options:
+  -w, --width <WIDTH>
+          Width of output in pixels
+
+  -H, --height <HEIGHT>
+          Height of output in pixels
+
+  -o, --output <OUTPUT>
+          Output file path
+
+      --method <METHOD>
+          Method of conversion
+
+          Closest picks the pixel nearest the average of the whole tile, works best for images with lots of similiar colors and gradients
+
+          MostCommon picks the pixel nearest the average of the biggest group of similiar colors, works best for images with flat colors and pronounced borders
+
+          [default: most-common]
+          [possible values: closest, most-common]
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+## Running
+
+Use the [cargo crate](https://crates.io/crates/pixl-cli) or download from [gh releases](https://github.com/first-uninteresting-username/pixl/releases/latest).
+
+## Developement
 
 This project uses [devenv](https://devenv.sh) for its development environment.
 
 ```bash
-git clone https://github.com/first-uninteresting-username/<repo>
-cd <repo>
+git clone https://github.com/first-uninteresting-username/pixl
+cd pixl
 devenv shell
 ```
 
-<!-- Add the exact commands to build/run, required env vars (with example values), and any system dependencies. -->
+In order to release, run:
+
+```bash
+# Or minor/major instead of patch
+cargo release patch --execute
+```
 
 ## Built with
 
-<!-- Languages, frameworks, libraries, tools. -->
-
--
-
-## How it works
-
-<!-- A paragraph or two on interesting technical decisions and trade-offs, problems you hit and how you fixed them. -->
+- Rust with `image` and `clap` crates
 
 ## AI usage
-
-<!-- Be honest: what (if anything) AI was used for, and roughly how much. -->
 
 - `AGENTS.md` is AI written
 - `devenv.nix` is AI written
@@ -61,7 +88,7 @@ devenv shell
 
 ## Credits
 
-<!-- People who helped, libraries you leaned on, asset packs you used. -->
+- Björn Ottosson for oklab
 
 ## License
 

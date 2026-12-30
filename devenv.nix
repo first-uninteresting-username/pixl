@@ -2,6 +2,7 @@
   packages = [
     pkgs.git
     pkgs.bacon # Re-runs check/clippy/test in a terminal whenever you save.
+    pkgs.cargo-release # Bumps the version, commits, tags and pushes.
     pkgs.tombi # TOML formatter, linter and language server (Cargo.toml).
   ];
 
@@ -9,7 +10,11 @@
   languages.rust.enable = true;
 
   git-hooks.hooks = {
-    check-added-large-files.enable = true;
+    # The README comparison images are intentionally over the 500 KB limit.
+    check-added-large-files = {
+      enable = true;
+      excludes = ["^docs/comparison/.*\\.png$"];
+    };
     check-merge-conflicts.enable = true;
     detect-private-keys.enable = true;
     # Patches need their exact whitespace: blank context lines are a single space.

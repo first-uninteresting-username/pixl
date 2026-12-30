@@ -8,6 +8,7 @@ enum Method {
     MostCommon,
 }
 
+/// Turn an image into pixel art of a chosen size
 #[derive(Parser)]
 struct Args {
     /// File to pixelize
@@ -17,7 +18,7 @@ struct Args {
     #[arg(short, long, value_parser = clap::value_parser!(u32).range(1..))]
     width: u32,
 
-    /// Width of output in pixels
+    /// Height of output in pixels
     #[arg(short = 'H', long, value_parser = clap::value_parser!(u32).range(1..))]
     height: u32,
 
