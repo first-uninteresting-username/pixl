@@ -1,11 +1,18 @@
 [package]
-name = "pixl"
+name = "pixl-cli"
 version = "0.1.0"
 edition = "2024"
 description = "Rust CLI for converting images into pixel art"
 repository = "https://github.com/first-uninteresting-username/pixl"
 license = "GPL-3.0-only"
 include = ["/src", "/README.md", "/LICENSE"]
+
+[lib]
+name = "pixl"
+
+[[bin]]
+name = "pixl"
+path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }
